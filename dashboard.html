@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery — Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="nav-brand">
+                <span class="nav-ornament">✦</span>
+                <h2>Student Portal</h2>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="students.html">Students</a>
+                <a href="courses.html">Courses</a>
+                <a href="index.html" onclick="logout()" class="nav-logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="welcome-box">
+            <div class="welcome-tag">Welcome back</div>
+            <h1>Rahul Sharma</h1>
+            <p>Computer Science Department</p>
+            <div class="welcome-rule"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Students</div>
+                <h2 id="studentCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Courses</div>
+                <h2 id="courseCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">CGPA</div>
+                <h2>8.4</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Attendance</div>
+                <h2>82%</h2>
+            </div>
+        </div>
+
+        <!-- Recent Students -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-num">I.</span>
+                    <h2>Recent Students</h2>
+                </div>
+                <a href="students.html" class="section-action">
+                    Add to Collection
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+            <div id="recentStudents"></div>
+        </div>
+
+        <!-- Recent Courses -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-num">II.</span>
+                    <h2>Recent Courses</h2>
+                </div>
+                <a href="courses.html" class="section-action">
+                    Add to Collection
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+            <div id="recentCourses"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        let studentContainer = document.getElementById("recentStudents");
+        document.getElementById("studentCount").innerText = students.length;
+
+        if (students.length === 0) {
+            studentContainer.innerHTML = `
+                <div class="empty-box">
+                    <span class="empty-icon">◌</span>
+                    <p>No works acquired yet.</p>
+                    <a href="students.html">Visit the Students Gallery</a>
+                </div>`;
+        } else {
+            const grid = document.createElement('div');
+            grid.className = 'dashboard-grid';
+            students.slice(-3).reverse().forEach((student, i) => {
+                grid.innerHTML += `
+                <div class="dashboard-item" style="animation-delay:${i * 80}ms">
+                    <div class="item-index">${String(i + 1).padStart(2, '0')}</div>
+                    <div class="item-body">
+                        <h3>${student.name}</h3>
+                        <p>${student.roll}</p>
+                    </div>
+                    <span class="item-tag">${student.department}</span>
+                </div>`;
+            });
+            studentContainer.appendChild(grid);
+        }
+
+        let courses = JSON.parse(localStorage.getItem("courses")) || [];
+        let courseContainer = document.getElementById("recentCourses");
+        document.getElementById("courseCount").innerText = courses.length;
+
+        if (courses.length === 0) {
+            courseContainer.innerHTML = `
+                <div class="empty-box">
+                    <span class="empty-icon">◌</span>
+                    <p>No courses catalogued yet.</p>
+                    <a href="courses.html">Visit the Courses Gallery</a>
+                </div>`;
+        } else {
+            const grid = document.createElement('div');
+            grid.className = 'dashboard-grid';
+            courses.slice(-3).reverse().forEach((course, i) => {
+                grid.innerHTML += `
+                <div class="dashboard-item" style="animation-delay:${i * 80}ms">
+                    <div class="item-index">${String(i + 1).padStart(2, '0')}</div>
+                    <div class="item-body">
+                        <h3>${course.courseName}</h3>
+                        <p>${course.courseCode}</p>
+                    </div>
+                    <span class="item-tag">${course.faculty}</span>
+                </div>`;
+            });
+            courseContainer.appendChild(grid);
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedIn");
+        }
+    </script>
+
+</body>
+</html>

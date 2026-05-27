@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Core</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-page">
+
+        <div class="gallery-bg">
+            <div class="frame frame-1"></div>
+            <div class="frame frame-2"></div>
+            <div class="frame frame-3"></div>
+            <div class="frame frame-4"></div>
+            <div class="spotlight spot-1"></div>
+            <div class="spotlight spot-2"></div>
+        </div>
+
+        <div class="login-box">
+
+            <div class="gallery-label">Academia Core</div>
+            <h1>Student Portal</h1>
+            <p class="subtitle">Present your credentials to enter</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label>Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g. STU2024001" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="remember-box">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember Me</label>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <span>Enter Academia</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+
+                <p id="error-message"></p>
+
+            </form>
+
+            <div class="demo-box">
+                <div class="demo-divider"><span>Visitor Pass</span></div>
+                <div class="demo-credentials">
+                    <div class="demo-row">
+                        <span class="demo-key">ID</span>
+                        <strong>STU2024001</strong>
+                    </div>
+                    <div class="demo-row">
+                        <span class="demo-key">Password</span>
+                        <strong>Pass@123</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
